@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum OfferStatus {
+  ACTIVE
+  FULL
+  EXPIRED
+}
+
+model User {
+  id          Int         @id @default(autoincrement())
+  email       String      @unique
+  password    String
+  displayName String
+  offers      FoodOffer[]
+  claims      FoodClaim[]
+  createdAt   DateTime    @default(now())
+}
+
+model FoodOffer {
+  id                Int         @id @default(autoincrement())
+  title             String
+  description       String
+  category          String
+  quantity          Int
+  availableQuantity Int
+  unit              String      @default("portions")
+  pickupLocation    String
+  pickupWindow      String
+  expiresAt         DateTime
+  status            OfferStatus @default(ACTIVE)
+  donorId           Int
+  donor             User        @relation(fields: [donorId], references: [id], onDelete: Cascade)
+  claims            FoodClaim[]
+  createdAt         DateTime    @default(now())
+
+  @@index([status, expiresAt])
+  @@index([donorId])
+}
+
+model FoodClaim {
+  id         Int       @id @default(autoincrement())
+  quantity   Int
+  createdAt  DateTime  @default(now())
+  offerId    Int
+  offer      FoodOffer @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  claimantId Int
+  claimant   User      @relation(fields: [claimantId], references: [id], onDelete: Cascade)
+
+  @@index([offerId])
+  @@index([claimantId, createdAt])
+}

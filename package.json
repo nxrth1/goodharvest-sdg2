@@ -1,0 +1,11 @@
+{
+  "name": "goodharvest-sdg2",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "npm run build --prefix api && npm run build --prefix client",
+    "test": "npm run test --prefix api && npm run test:e2e --prefix api",
+    "dev:api": "npm run start:dev --prefix api",
+    "dev:client": "npm run dev --prefix client"
+  }
+}
