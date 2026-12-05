@@ -45,6 +45,7 @@ export class OffersService {
     return this.prisma.foodOffer.create({
       data: {
         ...dto,
+        availableQuantity: dto.quantity,
         unit: dto.unit?.trim() || 'portions',
         expiresAt,
         donorId: userId,

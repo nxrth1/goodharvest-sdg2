@@ -13,22 +13,22 @@ export class CreateOfferDto {
   @IsString()
   @MinLength(3)
   @MaxLength(100)
-  title: string;
+  title!: string;
 
   @IsString()
   @MinLength(10)
   @MaxLength(1000)
-  description: string;
+  description!: string;
 
   @IsString()
   @MinLength(2)
   @MaxLength(40)
-  category: string;
+  category!: string;
 
   @IsInt()
   @Min(1)
   @Max(500)
-  quantity: number;
+  quantity!: number;
 
   @IsOptional()
   @IsString()
@@ -38,13 +38,13 @@ export class CreateOfferDto {
   @IsString()
   @MinLength(3)
   @MaxLength(160)
-  pickupLocation: string;
+  pickupLocation!: string;
 
   @IsString()
   @MinLength(3)
   @MaxLength(100)
-  pickupWindow: string;
+  pickupWindow!: string;
 
   @IsDateString()
-  expiresAt: string;
+  expiresAt!: string;
 }
